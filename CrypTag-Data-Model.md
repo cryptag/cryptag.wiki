@@ -29,7 +29,10 @@ type TagPair struct {
   - A Row consists of _data_ and one or more _RandomTags_
   - In most cases, Rows are stored in files
   - In most cases, a Row's filename is made up of several dash-separated _RandomTags_ (e.g., "go05xs0wv-lm8h37784-4w9dd4jm6-1r2aj7jsr-dyavuh7jn-5tj69nrqc-51jydlqk3")
-  - The server knows which _RandomTags_ each Row
+  - The server knows which _RandomTags_ each Row is tagged with, since the server knows each filename as stored on disk, but can't immediately tell which _RandomTags_ correspond to which _PlainTags_
+      - If the server knows which app the client is using, and which tags that app uses (e.g., "type:chatmessage"), simple frequency analysis can determine which _RandomTags_ correspond to which _PlainTags_
+      - Human-generated tags (e.g., "programming" or "visa") are 
+  - **The server's ability to see these _RandomTag_-containing filenames is fundamentally what enables server-side search**
 
 ```golang
 type Row struct {
