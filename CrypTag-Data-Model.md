@@ -1,10 +1,43 @@
-Big picture: data is stored in Rows, and each Row is tagged with several tags (generally 5-10).
+### Big Picture
 
-- **TagPairs**
+- CrypTag stores data in Rows, and each Row is tagged with several tags (generally 5-10)
+  - Tags are either manually added by users (e.g., "programming" or "type:book"), added by apps (e.g., "type:chatroom" or "type:chatmessage"), or automatically added by CrypTag itself (e.g, a unique `id:...` tag, and a `created:...` tag containing a timestamp)
+
+- Every Row is stored in a different file
+
+- Decrypted data never touched disk unless it is explicitly exported; CrypTag stores everything on disk in (NaCl-)encrypted form
+
+
+### Data Types
+
+- **TagPair**
   - Each TagPair consists of a _PlainTag_ and a _RandomTag_
   - A _PlainTag_ is human-readable, human-meaningful, and often human-created (e.g., "type:password")
   - A _RandomTag_ is a randomly-generated string (e.g., "b0u5mxpzq") that is paired with a _PlainTag_
 
-- **Rows**
+```golang
+type TagPair struct {
+	PlainEncrypted []byte    `json:"plain_encrypted"`
+	Random         string    `json:"random"`
+	Nonce          *[24]byte `json:"nonce"`
+
+	plain string
+}
+```
+
+- **Row**
   - A Row consists of _data_ and one or more _RandomTags_
+  - In most cases, Rows are stored in files
   - In most cases, a Row's filename is made up of several dash-separated _RandomTags_ (e.g., "go05xs0wv-lm8h37784-4w9dd4jm6-1r2aj7jsr-dyavuh7jn-5tj69nrqc-51jydlqk3")
+  - The server knows which _RandomTags_ each Row
+
+```golang
+type Row struct {
+	Encrypted  []byte    `json:"data"`
+	RandomTags []string  `json:"tags"`
+	Nonce      *[24]byte `json:"nonce"`
+
+	decrypted []byte
+	plainTags []string
+}
+```
