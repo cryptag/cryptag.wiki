@@ -1,11 +1,17 @@
 ### Big Picture
 
+- The goal of CrypTag as a project is to create an ecosystem of CrypTag-based apps that puts the user in control of where their data is stored -- a local folder, Dropbox, Sandstorm, their own server, etc -- and that stores data in such a form that any CrypTag-based app can access it
+
 - CrypTag stores data in Rows, and each Row is tagged with several tags (generally 5-10)
   - Tags are either manually added by users (e.g., "programming" or "book"), added by apps (e.g., "type:chatroom" or "type:chatmessage"), or automatically added by CrypTag itself (e.g, a unique `id:...` tag, and a `created:...` tag containing a timestamp)
 
 - Every Row is stored in a different file
+  - This makes most apps automatically concurrency-safe; concurrent writers to the same file
 
-- Decrypted data never touched disk unless it is explicitly exported; CrypTag stores everything on disk in (NaCl-)encrypted form
+- Files (both Rows and TagPairs) are never modified; they are treated as immutable
+  - To create a new version of something, you should typically create said new version then delete the old version
+
+- CrypTag stores everything on disk in (NaCl-)encrypted form; data never touches disk unencrypted unless it is explicitly exported, even when stored on a trusted machine
 
 
 ### Data Types
