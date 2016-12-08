@@ -1,7 +1,7 @@
 ### Big Picture
 
 - CrypTag stores data in Rows, and each Row is tagged with several tags (generally 5-10)
-  - Tags are either manually added by users (e.g., "programming" or "type:book"), added by apps (e.g., "type:chatroom" or "type:chatmessage"), or automatically added by CrypTag itself (e.g, a unique `id:...` tag, and a `created:...` tag containing a timestamp)
+  - Tags are either manually added by users (e.g., "programming" or "book"), added by apps (e.g., "type:chatroom" or "type:chatmessage"), or automatically added by CrypTag itself (e.g, a unique `id:...` tag, and a `created:...` tag containing a timestamp)
 
 - Every Row is stored in a different file
 
