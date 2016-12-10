@@ -5,3 +5,9 @@
 * (TODO: Possible add similar comment here about `lastseenrow:...` that is useful for, say, chat rooms)
 
 * It is never useful to strip off the `id:` from an ID-tag to get just the UUID; _always handle the ID-tag as a whole_, never the UUID by itself
+
+* It is _not_ safe for a Row to have multiple `id:...` tags
+
+* It _is_ safe for a Row to have multiple `parentrow:...` tags, useful for constructing graphs
+
+* Is _is_ safe for a row to have multiple `prevversionrow:...` tags, useful for merging multiple versions of a Row together (e.g., merging 2 documents created at about the same time on separate clients)
