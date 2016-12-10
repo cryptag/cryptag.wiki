@@ -10,4 +10,4 @@
 
 * It _is_ safe for a Row to have multiple `parentrow:...` tags, useful for constructing graphs
 
-* Is _is_ safe for a row to have multiple `prevversionrow:...` tags, useful for merging multiple versions of a Row together (e.g., merging 2 documents created at about the same time on separate clients)
+* It _is_ safe for a row to have multiple `prevversionrow:...` tags, useful for merging multiple versions of a Row together (e.g., merging 2 documents created at about the same time on separate clients)
