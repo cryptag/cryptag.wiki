@@ -11,3 +11,6 @@
 * It _is_ safe for a Row to have multiple `parentrow:...` tags, useful for constructing graphs
 
 * It _is_ safe for a row to have multiple `prevversionrow:...` tags, useful for merging multiple versions of a Row together (e.g., merging 2 documents created at about the same time on separate clients)
+
+* Every Row should have a unique `id:...` tag (normal CrypTag usage ensures this)
+  * (One probable exception: when data needs to be chunked into multiple Rows, I'll almost certainly tag each Row with the same `id:...` tag but also add a `chunk:...` tag that specifies which chunk number this is, beginning at 0 or 1)
